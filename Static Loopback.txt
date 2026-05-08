@@ -1,0 +1,164 @@
+Banglore 
+
+enable 
+config t
+hostname Banglore
+interface gig0/0/0
+ip address 193.168.10.1 255.255.255.0
+no shutdown 
+exit
+interface se0/1/0
+ip address 200.10.3.1 255.255.255.0
+no shutdown
+exit
+exit
+
+write
+
+
+Delhi
+
+enable
+config t
+hostname Delhi
+interface gig0/0/0
+ip address 202.10.3.2 255.255.255.0
+no shutdown 
+exit
+interface gig0/0/1
+ip address 201.10.3.2 255.255.255.0
+no shutdown 
+exit
+interface gig0/0/2
+ip address 205.20.3.2 255.255.255.0
+no shutdown 
+exit
+interface se0/1/0
+ip address 200.10.3.2 255.255.255.0
+no shutdown 
+exit
+exit
+
+write
+
+
+Hyderabad
+
+enable
+config t
+hostname Hyderabad
+interface gig0/0/0
+ip address 202.10.3.1 255.255.255.0
+no shutdown
+exit
+interface loopback 0
+ip address 193.168.12.1 255.255.255.0
+no shutdown
+exit
+exit
+
+write
+
+
+Mumbai
+
+enable
+config t
+hostname Mumbai
+interface gig0/0/0
+ip address 201.10.3.1 255.255.255.0
+no shutdown
+exit
+interface loopback 1
+ip address 193.168.11.1 255.255.255.0
+no shutdown 
+exit
+exit
+
+write
+
+
+Chennai
+
+enable
+config t
+hostname Chennai
+interface gig0/0/0 
+ip address 205.10.3.1 255.255.255.0
+no shutdown 
+exit
+interface loopback 2
+ip address 193.168.13.1 255.255.255.0
+no shurdown 
+exit
+exit
+
+write
+
+
+
+
+
+
+
+
+ip route 193.168.10.0 255.255.255.0 
+ip route 200.10.3.0 255.255.255.0
+ip route 201.10.3.0 255.255.255.0
+ip route 202.10.3.0 255.255.255.0
+ip route 205.20.3.0 255.255.255.0
+ip route 193.168.12.0 255.255.255.0
+ip route 193.168.11.0 255.255.255.0
+ip route 193.168.13.0 255.255.255.0
+
+
+
+Bangalore
+
+ip route 201.10.3.0 255.255.255.0 200.10.3.2
+ip route 202.10.3.0 255.255.255.0 200.10.3.2
+ip route 205.20.3.0 255.255.255.0 200.10.3.2
+ip route 193.168.12.0 255.255.255.0 200.10.3.2
+ip route 193.168.11.0 255.255.255.0 200.10.3.2
+ip route 193.168.13.0 255.255.255.0 200.10.13.2
+
+
+
+Delhi
+
+ip route 193.168.10.0 255.255.255.0 200.10.3.1
+ip route 193.168.12.0 255.255.255.0 202.10.3.1
+ip route 193.168.11.0 255.255.255.0 201.10.3.1
+ip route 193.168.13.0 255.255.255.0 205.10.3.1
+
+
+
+Hyderabad
+
+ip route 193.168.10.0 255.255.255.0 202.10.3.2
+ip route 200.10.3.0 255.255.255.0 202.10.3.2
+ip route 201.10.3.0 255.255.255.0 202.10.3.2
+ip route 202.10.3.0 255.255.255.0 202.10.3.2
+ip route 205.20.3.0 255.255.255.0 202.10.3.2
+ip route 193.168.11.0 255.255.255.0 202.10.3.2
+ip route 193.168.13.0 255.255.255.0  202.10.3.2
+
+
+Mumbai
+
+ip route 193.168.10.0 255.255.255.0 201.10.3.2 
+ip route 200.10.3.0 255.255.255.0 201.10.3.2
+ip route 202.10.3.0 255.255.255.0 201.10.3.2
+ip route 205.20.3.0 255.255.255.0 201.10.3.2
+ip route 193.168.12.0 255.255.255.0 201.10.3.2
+ip route 193.168.13.0 255.255.255.0  201.10.3.2
+
+
+Chennai
+
+ip route 193.168.10.0 255.255.255.0 205.10.3.2
+ip route 200.10.3.0 255.255.255.0 205.10.3.2
+ip route 201.10.3.0 255.255.255.0 205.10.3.2
+ip route 202.10.3.0 255.255.255.0 205.10.3.2
+ip route 193.168.12.0 255.255.255.0 205.10.3.2
+ip route 193.168.11.0 255.255.255.0 205.10.3.2
